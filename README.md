@@ -344,6 +344,8 @@ The microcontroller switches the heater on and off via the MOSFET. Since the tem
 ![chargepump.png](https://image.easyeda.com/pullimage/2uMULK2Igux1CcmuzeTBr1Wtl1le8SuoqR9W6blq.png)
 ![SolderingStationV2_ChargePump.png](https://image.easyeda.com/pullimage/UwAxl6ON0Pn9orkxrE9tfgfZAGFxWH5Xc9pkDvmm.png)
 
+**Safety note:** The driver transistor Q1 has to actively keep the heater off. The firmware covers software faults, but not a defective component: if the microcontroller no longer drives PB1 or the 5V supply fails, R5 pulls the gate of the MOSFET up and the heater stays on without temperature control. There is no independent hardware protection against this. Never leave the soldering station unattended and always disconnect it from the power supply after use. A 10k pull-up resistor between PB1 (net D9) and VCC keeps the heater off as long as the 5V supply is present and PB1 is not driven (e.g. during reset or if the crystal fails). It does not help if the 5V supply fails, if PB1 is stuck at low or if Q1 or Q2 is defective.
+
 # 9. Building Instructions #
 
 In addition to the components for the PCB you will need the following:
